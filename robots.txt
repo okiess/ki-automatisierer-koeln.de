@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ki-automatisierer-koeln.de/sitemap.xml
