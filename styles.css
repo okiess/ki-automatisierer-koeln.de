@@ -78,6 +78,8 @@ a:hover { color: var(--accent-dark); }
 .hero-cta { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .btn-primary { display: inline-block; background: var(--accent); color: #FFF; padding: 15px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; box-shadow: 0 8px 24px rgba(214, 74, 38, 0.28); transition: transform 0.15s ease, background 0.15s ease; }
 .btn-primary:hover { background: var(--accent-dark); color: #FFF; transform: translateY(-1px); }
+.btn-secondary { display: inline-block; background: transparent; color: var(--accent); border: 1px solid var(--accent); padding: 15px 28px; border-radius: 999px; font-weight: 600; font-size: 16px; transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease; }
+.btn-secondary:hover { background: var(--accent); color: #FFF; transform: translateY(-1px); }
 .hero-note { font-size: 14px; color: var(--faint); }
 
 /* Hero-Diagramm */
