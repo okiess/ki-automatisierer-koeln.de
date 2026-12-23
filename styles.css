@@ -159,17 +159,12 @@ a:hover { color: var(--red-deep); }
 .audience .copy { grid-column: 2; margin-top: 0; }
 .audience .copy + .copy { margin-top: 1em; }
 .audience .feature-card { margin-top: clamp(48px, 6vw, 88px); border-bottom: 2px solid var(--ink); }
-.audience .feature { position: relative; isolation: isolate; display: grid; grid-template-columns: 56px 1fr; gap: clamp(20px, 3vw, 44px); align-items: center; padding-block: clamp(24px, 2.8vw, 40px); border-top: 2px solid var(--ink); transition: color 0.25s, padding 0.45s var(--ease); }
-.audience .feature::before { content: ""; position: absolute; inset: -2px calc(var(--gutter) * -0.5); z-index: -1; background: var(--red); border-radius: var(--radius); transform: scaleY(0); transform-origin: bottom; transition: transform 0.4s var(--ease); }
-.audience .feature-icon { width: 44px; height: 44px; color: var(--red); transition: color 0.25s; }
+.audience .feature { display: grid; grid-template-columns: 56px 1fr; gap: clamp(20px, 3vw, 44px); align-items: center; padding-block: clamp(24px, 2.8vw, 40px); border-top: 2px solid var(--ink); }
+.audience .feature-icon { width: 44px; height: 44px; color: var(--red); }
 .audience .feature > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px clamp(32px, 6vw, 96px); align-items: center; }
-.audience .feature strong { font-stretch: 80%; font-size: clamp(1.625rem, 3vw, 2.75rem); }
-.audience .feature div > span { font-size: 1.0625rem; transition: color 0.25s; }
-@media (hover: hover) {
-  .audience .feature:hover { color: #fff; padding-inline: 16px 0; }
-  .audience .feature:hover::before { transform: none; }
-  .audience .feature:hover .feature-icon, .audience .feature:hover div > span { color: #fff; }
-}
+.audience .feature strong { font-stretch: 80%; font-size: clamp(1.625rem, 3vw, 2.75rem); transition: color 0.3s ease; }
+.audience .feature div > span { font-size: 1.0625rem; }
+@media (hover: hover) { .audience .feature:hover strong { color: var(--red); } }
 
 /* n8n hub: dotted workflow canvas with wired nodes */
 .hub-section { background: var(--blush) radial-gradient(circle, rgba(168, 42, 8, 0.3) 1.3px, transparent 1.6px) 0 0 / 26px 26px; padding-block: var(--space); }
@@ -281,9 +276,11 @@ a:hover { color: var(--red-deep); }
 .why-card p { margin-top: 12px; color: var(--muted); font-size: 1.0625rem; }
 
 /* ── About ── */
-.about { padding-block: var(--space); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
-.monogram { aspect-ratio: 1; container-type: inline-size; display: grid; place-items: center; overflow: hidden; border-radius: clamp(28px, 4vw, 56px); color: #fff; background: var(--red) radial-gradient(circle, rgba(255, 255, 255, 0.34) 1.3px, transparent 1.6px) 0 0 / 26px 26px; font-family: var(--display); font-weight: 800; font-stretch: 75%; line-height: 1; }
-.monogram { font-size: clamp(11rem, 29vw, 27rem); letter-spacing: -0.06em; }
+.about { padding-block: clamp(72px, 8vw, 120px); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+.about-head { display: flex; align-items: center; gap: clamp(20px, 2vw, 32px); }
+.about .kicker { margin-bottom: 8px; }
+.about .h2 { font-size: clamp(2.125rem, 3.8vw, 3.5rem); }
+.monogram { width: clamp(84px, 8.6vw, 124px); aspect-ratio: 1; flex: none; display: grid; place-items: center; border-radius: 24%; background: var(--red); color: #fff; font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: clamp(2.5rem, 4.1vw, 3.75rem); line-height: 1; letter-spacing: -0.03em; }
 .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
 .chip-soft { background: #fff; }
 
@@ -358,7 +355,6 @@ a:hover { color: var(--red-deep); }
   .steps, .why-grid { grid-template-columns: 1fr; }
   .why-card { display: grid; grid-template-columns: 64px 1fr; column-gap: 24px; }
   .why-icon { width: 64px; grid-row: 1 / span 2; margin: 0; }
-  .monogram { max-width: 340px; width: 100%; font-size: min(50vw, 230px); }
   .legal-body > div { grid-template-columns: minmax(0, 1fr); }
   .legal-body > div > *, .legal-body > div > h2 { grid-column: 1; grid-row: auto; }
   .legal-body > div > h2 { margin-bottom: 16px; }
