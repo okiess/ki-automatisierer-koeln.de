@@ -383,7 +383,7 @@ a:hover { color: var(--red-deep); }
   .nav.is-solid .btn-nav { display: inline-block; }
   .log-row { gap: 12px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 388px) {
   .nav .brand-name { font-size: 1rem; }
   .nav .btn-nav-outline { padding-inline: 0; }
   .nav.is-solid .brand-name { display: none; }
