@@ -2,7 +2,8 @@
 
 ## Inhalt des Ordners
 
-- `index.html` - Vollständige Landingpage mit integriertem CSS und JavaScript
+- `index.html` - Landingpage
+- `ki-agenten.html` - Unterseite KI-Agenten
 - `datenschutz.html` - Datenschutzerklärung
 - `impressum.html` - Impressum
 - `sitemap.xml` - XML-Sitemap für Suchmaschinen
@@ -24,19 +25,13 @@
 - GDPR-konforme Datenschutzerklärung
 - Vollständiges Impressum
 
-### Farben
-- Primär-Gradient: #667eea → #764ba2 (Blau-Lila)
-- Akzent: #ff6b6b → #ff5252 (Rot-Orange)
-- Text: #2d3748 (Dunkelgrau)
-- Hintergrund: #ffffff (Weiß)
-
-### Features
-- Mobile-First Design
-- System-Fonts (keine externen Dependencies)
-- Optimierte Ladezeit
-- Conversion-optimierte Call-to-Actions
-- Lokaler Bezug zu Köln
-- n8n Workflow-Fokus
+### Design
+- `styles.css` - gesamtes Styling, Design-Tokens als CSS-Variablen in `:root`
+- `js/scene.js` - animierte Drahtmodelle auf Canvas, ohne Libraries (`data-scene="robot|hand|crew"`)
+- `js/site.js` - Navigation, Animationen im Viewport, Workflow-Verbindungen (`data-wires="fan|chain"`)
+- `fonts/` - lokal gehostete Schriften (Bricolage Grotesque, Instrument Sans, JetBrains Mono)
+- Farben: Rot `#D13A12`, Tinte `#1C1210`, Papier `#F5F3F1`, Blush `#FFD3C4`
+- `prefers-reduced-motion` wird respektiert, alle Inhalte sind ohne JavaScript lesbar
 
 ## Deployment
 

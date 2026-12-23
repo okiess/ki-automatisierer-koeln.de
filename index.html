@@ -49,26 +49,31 @@
 </script>
 <link rel="icon" href="favicon.ico" type="image/x-icon">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#D13A12">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<nav class="wrap nav">
+<nav class="nav"><div class="wrap nav-inner">
   <a class="brand" href="index.html">
-    <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
-    <span class="brand-name">KI &amp; Automatisierung aus Köln</span>
+    <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M24 6C14 6 8.5 11.5 8.5 21.5V27C8.5 37 15 45 24 45S39.5 37 39.5 27V21.5C39.5 11.5 34 6 24 6ZM17.5 16H30.5A6.25 6.25 0 0 1 30.5 28.5H17.5A6.25 6.25 0 0 1 17.5 16ZM20.3 34.5H27.7A1.4 1.4 0 0 1 27.7 37.3H20.3A1.4 1.4 0 0 1 20.3 34.5Z"/><path fill="currentColor" d="M6.5 18.5V30A3.5 3.5 0 0 1 3 26.5V22A3.5 3.5 0 0 1 6.5 18.5ZM41.5 18.5V30A3.5 3.5 0 0 0 45 26.5V22A3.5 3.5 0 0 0 41.5 18.5Z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M43 19V7"/><circle class="brand-signal" cx="43" cy="5" r="2.8" fill="currentColor"/><g class="brand-eyes" fill="currentColor"><circle cx="18.6" cy="22.25" r="3.1"/><circle cx="29.4" cy="22.25" r="3.1"/></g></svg>
+    <span class="brand-name">KI &amp; Automatisierung <span class="brand-place">aus Köln</span></span>
   </a>
   <div class="nav-links">
     <a class="btn-nav-outline" href="ki-agenten.html">KI-Agenten</a>
     <a class="btn-nav" href="#cta">Beratung anfragen</a>
   </div>
-</nav>
+</div></nav>
 
-<header class="wrap hero">
-  <div>
+<header class="hero">
+  <canvas class="hero-canvas" data-scene="robot" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+  <div class="hero-text">
     <div class="badge"><span class="badge-dot"></span> KI-Automatisierung, KI-Agenten &amp; virtuelle Mitarbeiter</div>
     <h1>Ihre Prozesse laufen. <em>Automatisch.</em></h1>
-    <p>Ich baue maßgeschneiderte KI-Workflows mit n8n sowie KI-Agenten für Ihr Unternehmen. Persönlich betreut und schnell umgesetzt. Sparen Sie Zeit, reduzieren Sie Fehler, steigern Sie Ihre Effizienz.</p>
+    <p>Ich baue maßgeschneiderte <span class="nb">KI-Workflows</span> mit n8n sowie <span class="nb">KI-Agenten</span> für Ihr Unternehmen. Persönlich betreut und schnell umgesetzt. Sparen Sie Zeit, reduzieren Sie Fehler, steigern Sie Ihre Effizienz.</p>
     <div class="hero-cta">
       <a class="btn-primary" href="#cta">Kostenloses Beratungsgespräch</a>
       <a class="btn-secondary" href="mailto:mail@ki-automatisierer-koeln.de">Per E-Mail anfragen</a>
@@ -76,36 +81,34 @@
     </div>
   </div>
   <div class="diagram" aria-hidden="true">
-    <svg viewBox="0 0 380 340">
-      <path d="M 96 78 C 150 78, 150 168, 186 168" fill="none" stroke="#E0CFC2" stroke-width="2" stroke-dasharray="5 5"></path>
-      <path d="M 96 268 C 150 268, 150 172, 186 172" fill="none" stroke="#E0CFC2" stroke-width="2" stroke-dasharray="5 5"></path>
-      <path d="M 244 170 C 290 170, 290 170, 320 170" fill="none" stroke="#E0CFC2" stroke-width="2" stroke-dasharray="5 5"></path>
-    </svg>
     <div class="node node-a">E-Mail eingegangen</div>
     <div class="node node-b">Neuer Server erstellt</div>
     <div class="node-hub">n8n + KI</div>
     <div class="node-out">erledigt ✓</div>
   </div>
+  </div>
 </header>
 
-<div class="wrap strip">
+<main>
+
+<div class="strip"><div class="wrap">
   <div class="strip-inner">
     <span class="strip-label">Verbindet u.a.</span>
-    <span>Gmail</span><span>Slack</span><span>HubSpot</span><span>OpenAI</span><span>AWS</span><span>Hetzner</span><span>NetBox</span><span>PostgreSQL</span><span>+ 400 weitere</span>
+    <span>Gmail</span><span>Slack</span><span>HubSpot</span><span>OpenAI</span><span>AWS</span><span>Hetzner</span><span>NetBox</span><span>PostgreSQL</span><span class="strip-more">+ 400 weitere</span>
   </div>
-</div>
+</div></div>
 
-<section class="wrap split">
+<section class="wrap audience">
   <div>
     <p class="kicker">Für wen?</p>
     <h2 class="h2">Intelligente Automatisierung</h2>
-    <p class="copy">Sie führen ein mittelständisches Unternehmen, leiten ein IT-Team oder verantworten die Digitalisierung? Sie haben wachsende Prozesse, aber Ihr Team verbringt zu viel Zeit mit wiederkehrenden Aufgaben?</p>
+    <p class="copy">Sie führen ein mittelständisches Unternehmen, leiten ein <span class="nb">IT-Team</span> oder verantworten die Digitalisierung? Sie haben wachsende Prozesse, aber Ihr Team verbringt zu viel Zeit mit wiederkehrenden Aufgaben?</p>
     <p class="copy">Ich automatisiere diese Prozesse, damit Sie und Ihr Team sich wieder auf das Wesentliche konzentrieren können.</p>
   </div>
   <div class="feature-card">
     <div class="feature">
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
       </span>
       <div>
         <strong>Für Geschäftsführer &amp; IT-Leiter</strong>
@@ -114,7 +117,7 @@
     </div>
     <div class="feature">
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
       </span>
       <div>
         <strong>Für Teams mit vielen Tools</strong>
@@ -123,7 +126,7 @@
     </div>
     <div class="feature">
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
       </span>
       <div>
         <strong>Für wachsende Unternehmen</strong>
@@ -133,35 +136,35 @@
   </div>
 </section>
 
-<section class="wrap split">
-  <div>
+<section class="hub-section"><div class="wrap hub-grid" data-wires="fan">
+  <div class="hub-intro" data-node>
     <p class="kicker">Was ist n8n?</p>
     <h2 class="h2">Die Schaltzentrale zwischen Ihren Tools</h2>
     <p class="copy">n8n ist eine leistungsstarke Open-Source-Automatisierungsplattform, die Ihre Apps und Services miteinander verbindet. Ganz ohne Programmierkenntnisse auf Ihrer Seite.</p>
     <p class="copy">Damit erstelle ich für Sie intelligente Workflows, die wiederkehrende Aufgaben automatisch erledigen: von einfachen Benachrichtigungen bis zu komplexen Geschäftsprozessen mit KI.</p>
   </div>
   <div class="feature-card">
-    <div class="feature">
+    <div class="feature" data-node>
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 11l6-4M9 13l6 4"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 11l6-4M9 13l6 4"></path></svg>
       </span>
       <div>
         <strong>400+ Integrationen</strong>
         <span>Gmail, Slack, CRM, Datenbanken und Cloud-APIs sind nahtlos verbunden.</span>
       </div>
     </div>
-    <div class="feature">
+    <div class="feature" data-node>
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v10l-7 4-7-4V7z"></path><path d="M12 12l7-4M12 12v9M12 12L5 8"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v10l-7 4-7-4V7z"></path><path d="M12 12l7-4M12 12v9M12 12L5 8"></path></svg>
       </span>
       <div>
         <strong>Open Source &amp; selbst gehostet</strong>
         <span>Läuft in der Cloud oder auf Ihrem eigenen Server. Ihre Daten bleiben bei Ihnen.</span>
       </div>
     </div>
-    <div class="feature">
+    <div class="feature" data-node>
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"></path></svg>
       </span>
       <div>
         <strong>KI direkt integriert</strong>
@@ -169,19 +172,19 @@
       </div>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="wrap split">
+<section class="wrap stack-section">
   <div>
-    <p class="kicker">KI-Agenten &amp; virtuelle Mitarbeiter</p>
+    <p class="kicker"><span class="nb">KI-Agenten</span> &amp; virtuelle Mitarbeiter</p>
     <h2 class="h2">Autonome Helfer, die Ihre Arbeitsabläufe übernehmen</h2>
-    <p class="copy">Während Workflows klare Regeln abarbeiten, handeln <a href="ki-agenten.html">KI-Agenten &amp; virtuelle Mitarbeiter</a> eigenständig: Sie treffen Entscheidungen, nutzen Tools und führen komplette Arbeitsabläufe durch.</p>
+    <p class="copy">Während Workflows klare Regeln abarbeiten, handeln <a href="ki-agenten.html"><span class="nb">KI-Agenten</span> &amp; virtuelle Mitarbeiter</a> eigenständig: Sie treffen Entscheidungen, nutzen Tools und führen komplette Arbeitsabläufe durch.</p>
     <p class="copy">Ich entwickle sie für Sie: von den einzelnen Fähigkeiten über die Einbindung in Ihre Systeme bis zum geplanten, zuverlässigen Betrieb.</p>
   </div>
   <div class="feature-card">
     <div class="feature">
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"></path></svg>
       </span>
       <div>
         <strong>Skill-Entwicklung</strong>
@@ -190,7 +193,7 @@
     </div>
     <div class="feature">
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 11l6-4M9 13l6 4"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 11l6-4M9 13l6 4"></path></svg>
       </span>
       <div>
         <strong>Implementation</strong>
@@ -199,7 +202,7 @@
     </div>
     <div class="feature">
       <span class="feature-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
       </span>
       <div>
         <strong>Betriebsplanung</strong>
@@ -215,21 +218,22 @@
       <p class="kicker">Aus der Praxis</p>
       <h2 class="h2">Cloud-Server automatisch dokumentiert</h2>
       <p class="copy">Für einen Kunden synchronisiert ein n8n-Workflow die komplette Hetzner-Cloud-Infrastruktur automatisch mit NetBox: Jede VM, jede IP, jeder Server landet ohne manuellen Aufwand in der zentralen Dokumentation.</p>
-      <p class="copy" style="margin-bottom: 28px;">Ergebnis: Aus 3 Stunden manueller Dokumentation pro Woche wurden 0 Minuten. Eine Inventarisierung, die immer aktuell ist, statt veralteter Tabellen und vergessener Einträge.</p>
+      <p class="result">Ergebnis: Aus <del>3 Stunden</del> manueller Dokumentation pro Woche wurden <strong>0 Minuten.</strong></p>
+      <p class="copy">Eine Inventarisierung, die immer aktuell ist, statt veralteter Tabellen und vergessener Einträge.</p>
       <div class="chips">
         <span class="chip-outline">Hetzner Cloud API</span>
         <span class="chip-outline">NetBox</span>
         <span class="chip-outline">n8n Schedule-Trigger</span>
       </div>
     </div>
-    <div class="terminal">
+    <div class="terminal" data-view="once">
       <div class="terminal-dots"><span></span><span></span><span></span></div>
       <div class="log">
-        <div class="log-row"><span class="log-time">06:00</span><span class="log-msg">Workflow gestartet</span></div>
-        <div class="log-row"><span class="log-time">06:00</span><span class="log-msg">47 Server aus Hetzner Cloud geladen</span></div>
-        <div class="log-row"><span class="log-time">06:01</span><span class="log-msg">3 neue VMs in NetBox angelegt</span></div>
-        <div class="log-row"><span class="log-time">06:01</span><span class="log-msg">12 IP-Adressen aktualisiert</span></div>
-        <div class="log-row"><span class="log-time">06:01</span><span class="log-ok">✓ Sync abgeschlossen, 0 Fehler</span></div>
+        <div class="log-row" style="--i:0"><span class="log-time">06:00</span><span class="log-msg">Workflow gestartet</span></div>
+        <div class="log-row" style="--i:1"><span class="log-time">06:00</span><span class="log-msg">47 Server aus Hetzner Cloud geladen</span></div>
+        <div class="log-row" style="--i:2"><span class="log-time">06:01</span><span class="log-msg">3 neue VMs in NetBox angelegt</span></div>
+        <div class="log-row" style="--i:3"><span class="log-time">06:01</span><span class="log-msg">12 IP-Adressen aktualisiert</span></div>
+        <div class="log-row" style="--i:4"><span class="log-time">06:01</span><span class="log-ok">✓ Sync abgeschlossen, 0 Fehler</span></div>
       </div>
     </div>
   </div>
@@ -242,50 +246,50 @@
     <p class="copy">Manuelle Datenübertragung zwischen Systemen, vergessene Follow-ups, Stunden mit Copy-Paste. Diese acht Beispiele zeigen, was stattdessen möglich ist. Ihren konkreten Anwendungsfall besprechen wir im Gespräch.</p>
   </div>
   <div class="cards">
-    <div class="card">
-      <span class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+    <div class="card" data-view>
+      <svg class="card-art" viewBox="0 0 480 140" fill="none" aria-hidden="true"><path d="M76 70H178M262 70C310 70 310 26 372 26M262 70H372M262 70C310 70 310 114 372 114"/><rect x="20" y="48" width="56" height="44" rx="10"/><path d="M34 62h28M34 72h18"/><rect x="178" y="28" width="84" height="84" rx="20" class="fill"/><path class="spark" d="M220 44c3 17 9 23 26 26-17 3-23 9-26 26-3-17-9-23-26-26 17-3 23-9 26-26z"/><rect x="372" y="10" width="88" height="32" rx="9"/><rect x="372" y="54" width="88" height="32" rx="9"/><rect x="372" y="98" width="88" height="32" rx="9"/><path class="run" pathLength="100" d="M76 70H178"/><path class="run d2" pathLength="100" d="M262 70C310 70 310 26 372 26"/><path class="run d3" pathLength="100" d="M262 70H372"/><path class="run d4" pathLength="100" d="M262 70C310 70 310 114 372 114"/></svg>
       <h3>KI-gestützte Workflows</h3>
-      <p>ChatGPT, Claude oder andere KI-Modelle für intelligente Entscheidungen in Ihre Prozesse integrieren.</p>
+      <p>ChatGPT, Claude oder andere <span class="nb">KI-Modelle</span> für intelligente Entscheidungen in Ihre Prozesse integrieren.</p>
       <span class="card-stack">n8n + OpenAI + Claude</span>
     </div>
-    <div class="card">
-      <span class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"></path></svg></span>
+    <div class="card" data-view>
+      <svg class="card-art" viewBox="0 0 220 140" fill="none" aria-hidden="true"><rect x="14" y="30" width="58" height="80" rx="9"/><path d="M26 48h34M26 60h34M26 72h22M26 84h30"/><rect x="82" y="30" width="58" height="80" rx="9"/><path d="M94 48h34M94 60h20M94 72h34M94 84h26"/><rect x="150" y="30" width="58" height="80" rx="9"/><path d="M162 48h24M162 60h34M162 72h34M162 84h14"/><g class="lens"><circle cx="46" cy="64" r="23" class="fill hot"/><path class="hot" d="M62 81l17 17"/></g></svg>
       <h3>Autonomer KI-Agent</h3>
       <p>Durchsucht Dokumente und Datenquellen, fasst Berichte zusammen und führt mehrstufige Arbeitsabläufe selbstständig aus.</p>
       <span class="card-stack">Hermes Agent + interne Datenquellen</span>
     </div>
-    <div class="card">
-      <span class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>
+    <div class="card" data-view>
+      <svg class="card-art" viewBox="0 0 220 140" fill="none" aria-hidden="true"><g class="mail m3"><rect x="98" y="14" width="98" height="64" rx="9" class="fill"/><path d="M100 20l47 32 47-32"/></g><g class="mail m2"><rect x="62" y="36" width="98" height="64" rx="9" class="fill"/><path d="M64 42l47 32 47-32"/></g><g class="mail m1"><rect x="26" y="58" width="98" height="64" rx="9" class="fill hot"/><path class="hot" d="M28 64l47 32 47-32"/></g></svg>
       <h3>E-Mail Marketing</h3>
-      <p>Automatische Newsletter-Kampagnen, Follow-up-Sequenzen und personalisierte E-Mails basierend auf Kundenverhalten.</p>
+      <p>Automatische Newsletter-Kampagnen, Follow-up-Sequenzen und personalisierte <span class="nb">E-Mails</span> basierend auf Kundenverhalten.</p>
       <span class="card-stack">n8n + Mailchimp + CRM</span>
     </div>
-    <div class="card">
-      <span class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a4 4 0 0 0 0-8 6 6 0 0 0-11.3-1.4A4.5 4.5 0 0 0 6.5 18z"></path></svg></span>
+    <div class="card" data-view>
+      <svg class="card-art" viewBox="0 0 220 140" fill="none" aria-hidden="true"><path class="dim" d="M12 24H208M12 56H208M12 88H208M12 120H208"/><path class="trace" pathLength="100" d="M12 92l22-8 18 6 20-14 18 10 18-6 14-58 14 78 16-22 18 8 18-10 20 4"/><circle class="ping" cx="122" cy="22" r="7"/><circle class="solid" cx="122" cy="22" r="5"/></svg>
       <h3>Cloud Monitoring &amp; Alerts</h3>
       <p>Server-Metriken überwachen, bei Problemen automatisch Tickets erstellen und das Team per Slack benachrichtigen.</p>
       <span class="card-stack">n8n + AWS CloudWatch + Jira</span>
     </div>
-    <div class="card">
-      <span class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 10h.01M15 10h.01M8.5 15a4.5 4.5 0 0 0 7 0"></path></svg></span>
+    <div class="card" data-view>
+      <svg class="card-art" viewBox="0 0 220 140" fill="none" aria-hidden="true"><path d="M84 70C120 70 118 26 160 26M84 70H160M84 70C120 70 118 114 160 114"/><rect x="14" y="46" width="70" height="48" rx="8" class="fill"/><path d="M16 51l33 23 33-23"/><circle cx="178" cy="26" r="17"/><path d="M172 22h.01M184 22h.01M171 30a9 9 0 0 0 14 0"/><circle cx="178" cy="70" r="17"/><path d="M172 66h.01M184 66h.01M171 76h14"/><circle cx="178" cy="114" r="17"/><path d="M172 110h.01M184 110h.01M171 121a9 9 0 0 1 14 0"/><path class="run" pathLength="100" d="M84 70C120 70 118 26 160 26"/><path class="run d2" pathLength="100" d="M84 70H160"/><path class="run d3" pathLength="100" d="M84 70C120 70 118 114 160 114"/></svg>
       <h3>E-Mail Intelligence</h3>
-      <p>Eingehende E-Mails mit KI analysieren: automatische Kategorisierung und Sentiment-Analyse für Kundenzufriedenheit.</p>
+      <p>Eingehende <span class="nb">E-Mails</span> mit KI analysieren: automatische Kategorisierung und Sentiment-Analyse für Kundenzufriedenheit.</p>
       <span class="card-stack">n8n + OpenAI + Gmail</span>
     </div>
-    <div class="card">
-      <span class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span>
+    <div class="card" data-view>
+      <svg class="card-art" viewBox="0 0 480 140" fill="none" aria-hidden="true"><path d="M92 70H196M284 70H380"/><path class="fill" d="M66 22H34a9 9 0 0 0-9 9v78a9 9 0 0 0 9 9h49a9 9 0 0 0 9-9V48z"/><path d="M66 22v26h26M40 66h36M40 80h36M40 94h20"/><circle cx="240" cy="70" r="44" class="fill hot"/><path class="hot check" pathLength="100" d="M220 71l14 14 27-30"/><path class="fill" d="M380 62l12-26h56l12 26v38a9 9 0 0 1-9 9h-62a9 9 0 0 1-9-9z"/><path d="M380 62h22l6 14h24l6-14h22"/><path class="run" pathLength="100" d="M92 70H196"/><path class="run d3" pathLength="100" d="M284 70H380"/></svg>
       <h3>Rechnungs-Workflow</h3>
       <p>Eingehende Rechnungen automatisch erfassen, prüfen und zur Freigabe weiterleiten, inklusive Ablage und Zahlungsvorbereitung.</p>
       <span class="card-stack">n8n + E-Mail + Buchhaltung</span>
     </div>
-    <div class="card">
-      <span class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 11l6-4M9 13l6 4"></path></svg></span>
+    <div class="card" data-view>
+      <svg class="card-art" viewBox="0 0 480 140" fill="none" aria-hidden="true"><rect x="20" y="8" width="35" height="35" rx="8"/><rect x="20" y="51" width="35" height="35" rx="8"/><rect x="20" y="94" width="35" height="35" rx="8"/><rect class="post solid" style="--i:0" x="65" y="8" width="35" height="35" rx="8"/><rect x="65" y="51" width="35" height="35" rx="8"/><rect x="65" y="94" width="35" height="35" rx="8"/><rect x="110" y="8" width="35" height="35" rx="8"/><rect x="110" y="51" width="35" height="35" rx="8"/><rect x="110" y="94" width="35" height="35" rx="8"/><rect x="155" y="8" width="35" height="35" rx="8"/><rect class="post solid" style="--i:1" x="155" y="51" width="35" height="35" rx="8"/><rect x="155" y="94" width="35" height="35" rx="8"/><rect x="200" y="8" width="35" height="35" rx="8"/><rect x="200" y="51" width="35" height="35" rx="8"/><rect x="200" y="94" width="35" height="35" rx="8"/><rect x="245" y="8" width="35" height="35" rx="8"/><rect x="245" y="51" width="35" height="35" rx="8"/><rect class="post solid" style="--i:2" x="245" y="94" width="35" height="35" rx="8"/><rect class="post solid" style="--i:3" x="290" y="8" width="35" height="35" rx="8"/><rect x="290" y="51" width="35" height="35" rx="8"/><rect x="290" y="94" width="35" height="35" rx="8"/><rect x="335" y="8" width="35" height="35" rx="8"/><rect x="335" y="51" width="35" height="35" rx="8"/><rect x="335" y="94" width="35" height="35" rx="8"/><rect x="380" y="8" width="35" height="35" rx="8"/><rect x="380" y="51" width="35" height="35" rx="8"/><rect class="post solid" style="--i:4" x="380" y="94" width="35" height="35" rx="8"/><rect x="425" y="8" width="35" height="35" rx="8"/><rect class="post solid" style="--i:5" x="425" y="51" width="35" height="35" rx="8"/><rect x="425" y="94" width="35" height="35" rx="8"/></svg>
       <h3>Social Media Automation</h3>
       <p>Automatisches Posten, Content-Planung und Performance-Tracking über alle Kanäle hinweg.</p>
       <span class="card-stack">n8n + Social APIs</span>
     </div>
-    <div class="card">
-      <span class="card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M9 12h6M9 16h6"></path></svg></span>
+    <div class="card" data-view>
+      <svg class="card-art" viewBox="0 0 480 140" fill="none" aria-hidden="true"><rect x="20" y="14" width="164" height="112" rx="12"/><path d="M20 42H184M20 70H184M20 98H184M74 14V126"/><rect x="296" y="14" width="164" height="112" rx="12"/><path d="M296 42H460M296 70H460M296 98H460M350 14V126"/><path class="dim" d="M184 56H296M184 84H296"/><rect class="row solid" x="26" y="48" width="152" height="16" rx="5"/><rect class="row r2 solid" x="26" y="76" width="152" height="16" rx="5"/></svg>
       <h3>Backoffice-Agent</h3>
       <p>Übernimmt repetitive Backoffice-Aufgaben: Daten erfassen, Formulare verarbeiten und Einträge zwischen Systemen übertragen. Eigenständig und fehlerfrei.</p>
       <span class="card-stack">n8n + interne Systeme</span>
@@ -295,20 +299,20 @@
 
 <section class="why-section">
   <div class="wrap">
-    <h2 class="h2">Warum n8n &amp; KI-Agenten?</h2>
+    <h2 class="h2">Warum n8n &amp; <span class="nb">KI-Agenten</span>?</h2>
     <div class="why-grid">
       <div class="why-card">
-        <span class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"></path></svg></span>
+        <span class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"></path></svg></span>
         <h3>Schnell einsatzbereit</h3>
         <p>Workflows sind in Tagen implementiert, nicht in Monaten. In der Cloud oder auf Ihrem Server.</p>
       </div>
       <div class="why-card">
-        <span class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8M6 20v-4M18 20V8"></path></svg></span>
+        <span class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-8M6 20v-4M18 20V8"></path></svg></span>
         <h3>Wächst mit Ihnen</h3>
         <p>Jederzeit erweiterbar und anpassbar. Ihre Automatisierung entwickelt sich mit Ihrem Unternehmen.</p>
       </div>
       <div class="why-card">
-        <span class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D64A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></span>
+        <span class="why-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></span>
         <h3>Kosteneffizient</h3>
         <p>Weniger manuelle Arbeit bedeutet niedrigere Kosten. n8n spart Zeit und Geld zugleich.</p>
       </div>
@@ -316,12 +320,16 @@
   </div>
 </section>
 
-<section id="ueber" class="about">
-  <div class="monogram">OK</div>
-  <div>
+<section id="ueber" class="wrap about">
+  <div class="about-head">
+    <div class="monogram" aria-hidden="true">OK</div>
+    <div>
     <p class="kicker">Über mich</p>
     <h2 class="h2">Persönlich statt Agentur</h2>
-    <p class="copy">Seit 30 Jahren entwickle ich Software. In den letzten Jahren hat sich mein Fokus auf Prozessautomatisierung mit n8n verlagert. Ich baue Workflows und entwickle KI-Agenten für Unternehmen unterschiedlicher Branchen, von der Server-Inventarisierung bis zur KI-gestützten E-Mail-Verarbeitung.</p>
+    </div>
+  </div>
+  <div>
+    <p class="copy">Seit 30 Jahren entwickle ich Software. In den letzten Jahren hat sich mein Fokus auf Prozessautomatisierung mit n8n verlagert. Ich baue Workflows und entwickle <span class="nb">KI-Agenten</span> für Unternehmen unterschiedlicher Branchen, von der Server-Inventarisierung bis zur <span class="nb">KI-gestützten</span> <span class="nb">E-Mail-Verarbeitung</span>.</p>
     <p class="copy">Bei mir sprechen Sie direkt mit dem, der Ihre Workflows baut. Sie schildern Ihre Herausforderung, ich entwickle die passende Lösung. Maßgeschneidert, effizient und zukunftssicher.</p>
     <div class="skills">
       <span class="chip-soft">JavaScript / NodeJS / Python</span>
@@ -332,37 +340,40 @@
   </div>
 </section>
 
-<section id="cta" class="wrap cta-section">
-  <div class="cta">
-    <h2>Starten Sie mit KI-Automatisierung &amp; KI-Agenten</h2>
+<section id="cta" class="cta">
+  <div class="wrap">
+    <h2>Starten Sie mit <span class="nb">KI-Automatisierung</span> &amp; <span class="nb">KI-Agenten</span></h2>
     <p>Kostenloses 30-minütiges Beratungsgespräch</p>
-    <div class="why-grid" style="margin-bottom: 36px;">
-      <div class="why-card" style="background: rgba(255,255,255,0.12);">
-        <span class="why-icon" style="background: rgba(255,255,255,0.2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></span>
-        <h3 style="color:#FFF;">1. Gespräch</h3>
-        <p style="color: rgba(255,255,255,0.85);">Sie schildern Ihre Prozesse und Herausforderungen. Ich stelle Fragen und denke mit.</p>
+    <div class="steps" data-wires="chain">
+      <div class="step" data-node>
+        <span class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 3"></path></svg></span>
+        <h3>1. Gespräch</h3>
+        <p>Sie schildern Ihre Prozesse und Herausforderungen. Ich stelle Fragen und denke mit.</p>
       </div>
-      <div class="why-card" style="background: rgba(255,255,255,0.12);">
-        <span class="why-icon" style="background: rgba(255,255,255,0.2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 4v10l-7 4-7-4V7z"></path><path d="M12 12l7-4M12 12v9M12 12L5 8"></path></svg></span>
-        <h3 style="color:#FFF;">2. Konzept</h3>
-        <p style="color: rgba(255,255,255,0.85);">Sie erhalten eine Aufwandsschätzung mit konkretem Umsetzungskonzept, transparent und unverbindlich.</p>
+      <div class="step" data-node>
+        <span class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 4v10l-7 4-7-4V7z"></path><path d="M12 12l7-4M12 12v9M12 12L5 8"></path></svg></span>
+        <h3>2. Konzept</h3>
+        <p>Sie erhalten eine Aufwandsschätzung mit konkretem Umsetzungskonzept, transparent und unverbindlich.</p>
       </div>
-      <div class="why-card" style="background: rgba(255,255,255,0.12);">
-        <span class="why-icon" style="background: rgba(255,255,255,0.2);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"></path></svg></span>
-        <h3 style="color:#FFF;">3. Umsetzung</h3>
-        <p style="color: rgba(255,255,255,0.85);">Ich baue den Workflow, Sie testen. Schlank und ohne langen Projektvorlauf.</p>
+      <div class="step" data-node>
+        <span class="step-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L4 14h6l-1 8 9-12h-6z"></path></svg></span>
+        <h3>3. Umsetzung</h3>
+        <p>Ich baue den Workflow, Sie testen. Schlank und ohne langen Projektvorlauf.</p>
       </div>
     </div>
     <a class="btn-invert" href="https://tidycal.com/oliver-kiessler/30-minute-meeting">Beratung anfragen</a>
   </div>
+  <canvas class="cta-canvas" data-scene="crew" aria-hidden="true"></canvas>
 </section>
 
+</main>
+
 <footer class="footer">
-  <div class="wrap" style="padding: 0;">
+  <div class="wrap">
     <div class="footer-grid">
       <div>
         <div class="brand">
-          <span class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="12" rx="3"></rect><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"></path></svg></span>
+          <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M24 6C14 6 8.5 11.5 8.5 21.5V27C8.5 37 15 45 24 45S39.5 37 39.5 27V21.5C39.5 11.5 34 6 24 6ZM17.5 16H30.5A6.25 6.25 0 0 1 30.5 28.5H17.5A6.25 6.25 0 0 1 17.5 16ZM20.3 34.5H27.7A1.4 1.4 0 0 1 27.7 37.3H20.3A1.4 1.4 0 0 1 20.3 34.5Z"/><path fill="currentColor" d="M6.5 18.5V30A3.5 3.5 0 0 1 3 26.5V22A3.5 3.5 0 0 1 6.5 18.5ZM41.5 18.5V30A3.5 3.5 0 0 0 45 26.5V22A3.5 3.5 0 0 0 41.5 18.5Z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M43 19V7"/><circle class="brand-signal" cx="43" cy="5" r="2.8" fill="currentColor"/><g class="brand-eyes" fill="currentColor"><circle cx="18.6" cy="22.25" r="3.1"/><circle cx="29.4" cy="22.25" r="3.1"/></g></svg>
           <span class="brand-name">KI &amp; Automatisierung</span>
         </div>
         <p class="footer-about">Maßgeschneiderte KI-Workflows mit n8n sowie KI-Agenten, persönlich entwickelt in Köln.<span class="footer-region">Köln, Bonn &amp; Düsseldorf, NRW, DACH-Raum</span></p>
@@ -382,7 +393,7 @@
         <strong>Kontakt &amp; Rechtliches</strong>
         <div class="footer-list">
           <a href="mailto:mail@ki-automatisierer-koeln.de">mail@ki-automatisierer-koeln.de</a>
-          <span style="color: var(--faint); font-size: 13px;">Lieber erst schreiben als anrufen? Kein Problem.</span>
+          <span class="footer-hint">Lieber erst schreiben als anrufen? Kein Problem.</span>
           <a href="impressum.html">Impressum</a>
           <a href="datenschutz.html">Datenschutzerklärung</a>
         </div>
@@ -397,5 +408,7 @@
   </div>
 </footer>
 
+<script src="js/scene.js" defer></script>
+<script src="js/site.js" defer></script>
 </body>
 </html>
