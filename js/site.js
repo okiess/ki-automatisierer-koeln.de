@@ -75,7 +75,24 @@
     document.fonts.ready.then(render);
   }
 
+  /** The eyes of the logo follow the pointer. */
+  function initBrandEyes() {
+    const marks = [...document.querySelectorAll('.brand-mark')];
+    window.addEventListener('pointermove', ({ clientX, clientY }) => {
+      marks.forEach((mark) => {
+        const box = mark.getBoundingClientRect();
+        const dx = clientX - (box.left + box.width / 2);
+        const dy = clientY - (box.top + box.height / 2);
+        const distance = Math.hypot(dx, dy) || 1;
+        const strength = Math.min(1, distance / 120);
+        mark.style.setProperty('--look-x', `${((dx / distance) * 2.4 * strength).toFixed(2)}px`);
+        mark.style.setProperty('--look-y', `${((dy / distance) * 1.7 * strength).toFixed(2)}px`);
+      });
+    }, { passive: true });
+  }
+
   initNav();
+  initBrandEyes();
   initInView();
   document.querySelectorAll('[data-wires]').forEach(initWires);
 })();

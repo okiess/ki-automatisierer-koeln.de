@@ -87,8 +87,14 @@ a:hover { color: var(--red-deep); }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; transition: padding 0.3s var(--ease); }
 .brand { display: flex; align-items: center; gap: 12px; color: inherit; }
 .brand:hover { color: inherit; }
-.brand-mark { width: 40px; height: 40px; flex: none; border-radius: 12px; background: #fff; color: var(--red); display: grid; place-items: center; font-family: var(--display); font-weight: 800; }
-.brand-name { font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.1; letter-spacing: -0.01em; }
+.brand-mark { width: 50px; height: 50px; flex: none; overflow: visible; transition: color 0.3s; }
+.brand-eyes { transform: translate(var(--look-x, 0), var(--look-y, 0)); transition: transform 0.25s ease-out; }
+.brand-eyes circle { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; }
+.brand-signal { transform-box: fill-box; transform-origin: center; transition: transform 0.4s var(--ease); }
+.brand:hover .brand-signal { transform: scale(1.5); }
+@keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.1); } }
+.brand-name { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: 1.5rem; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.brand-place { display: block; margin-top: 3px; font-weight: 500; font-stretch: 100%; font-size: 1rem; letter-spacing: 0; }
 .nav-links { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; }
 .btn-nav, .btn-nav-outline { padding: 12px 20px; border-radius: 12px; }
 .btn-nav { background: var(--ink); color: #fff; }
@@ -97,7 +103,7 @@ a:hover { color: var(--red-deep); }
 .btn-nav-outline:hover { color: inherit; background: rgba(255, 255, 255, 0.16); }
 .nav.is-solid { background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
 .nav.is-solid .nav-inner { padding-block: 10px; }
-.nav.is-solid .brand-mark { background: var(--red); color: #fff; }
+.nav.is-solid .brand-mark, .legal-nav .brand-mark { color: var(--red); }
 .nav.is-solid .btn-nav { background: var(--red); }
 .nav.is-solid .btn-nav:hover { background: var(--ink); color: #fff; }
 .nav.is-solid .btn-nav-outline:hover { background: rgba(28, 18, 16, 0.08); }
@@ -299,8 +305,7 @@ a:hover { color: var(--red-deep); }
 .footer { background: var(--ink); color: var(--on-ink); padding-block: clamp(56px, 6vw, 96px) 32px; font-size: 1rem; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; }
 .footer .brand { color: #fff; }
-.footer .brand-mark { background: var(--red); color: #fff; }
-.footer .brand-name { font-size: 1.375rem; }
+.footer .brand-mark { color: #FF7A52; }
 .footer-about { margin-top: 20px; max-width: 25em; }
 .footer-region { display: block; margin-top: 8px; }
 .footer strong { display: block; color: #fff; font-family: var(--display); font-size: 1.125rem; margin-bottom: 16px; }
@@ -313,7 +318,6 @@ a:hover { color: var(--red-deep); }
 
 /* ── Legal pages ── */
 .legal-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 18px; }
-.legal-nav .brand-mark { background: var(--red); color: #fff; }
 .back-link { font-weight: 600; }
 .legal-main { padding-block: clamp(48px, 7vw, 112px) var(--space); }
 .legal-main h1 { font-weight: 800; font-stretch: 75%; font-size: clamp(1.9rem, 9vw, 8rem); line-height: 0.9; letter-spacing: -0.035em; margin-bottom: clamp(48px, 7vw, 104px); }
@@ -371,11 +375,18 @@ a:hover { color: var(--red-deep); }
   .hero h1, [data-scene="hand"] + .hero-grid h1 { font-size: clamp(3rem, 17.4vw, 6.5rem); }
   .brand { gap: 10px; }
   .nav-inner { gap: 8px; }
-  .brand-name { font-size: 0.8125rem; max-width: 11em; }
+  .brand-mark { width: 42px; height: 42px; }
+  .brand-name { font-size: 1.125rem; }
+  .brand-place { font-size: 0.875rem; margin-top: 2px; }
   .btn-nav, .btn-nav-outline { padding: 12px; font-size: 0.875rem; }
   .nav .btn-nav, .nav.is-solid .btn-nav-outline { display: none; }
   .nav.is-solid .btn-nav { display: inline-block; }
   .log-row { gap: 12px; }
+}
+@media (max-width: 380px) {
+  .nav .brand-name { font-size: 1rem; }
+  .nav .btn-nav-outline { padding-inline: 0; }
+  .nav.is-solid .brand-name { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
