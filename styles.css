@@ -295,7 +295,9 @@ a:hover { color: var(--red-deep); }
 .step h3 { font-weight: 700; font-size: 1.75rem; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 10px; }
 .step p { color: var(--muted); }
 .cta .wire { stroke: #fff; } .cta .wire-port { fill: #fff; } .cta .wire-packet { stroke: var(--ink); }
+.cta-actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .cta .btn-invert { z-index: 1; font-size: 1.25rem; padding: 24px 38px; }
+.cta .btn-secondary { font-size: 1.25rem; padding: 22px 36px; }
 .cta-canvas { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(250px, 26vw, 420px); pointer-events: none; }
 
 /* ── Footer ── */
