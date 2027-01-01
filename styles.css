@@ -302,7 +302,7 @@ a:hover { color: var(--red-deep); }
 
 /* ── Footer ── */
 .footer { background: var(--ink); color: var(--on-ink); padding-block: clamp(56px, 6vw, 96px) 32px; font-size: 1rem; }
-.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; }
 .footer .brand { color: #fff; }
 .footer .brand-mark { color: #FF7A52; }
 .footer-about { margin-top: 20px; max-width: 25em; }
